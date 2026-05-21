@@ -19,6 +19,7 @@
    - [find_optional_device_by_id](#find_optional_device_by_id)
    - [find_optional_device_by_robot_type](#find_optional_device_by_robot_type)
    - [get_device_task_status](#get_device_task_status)
+   - [send_reboot_command](#send_reboot_command)
 2. [DeviceBase](#devicebase)
    - [Initialization](#__init__)
    - [start](#start)
@@ -202,6 +203,25 @@ print(f"Total devices: {status['total_devices']}")
 print(f"Active tasks: {status['active_tasks']}")
 for device_name, task_info in status['device_tasks'].items():
     print(f"Device {device_name}: task_done={task_info['task_done']}, task_cancelled={task_info['task_cancelled']}")
+```
+
+
+## send_reboot_command
+```python
+def send_reboot_command(self, reboot_mode: str):
+```
+Send reboot command to the device.
+
+**Parameters:**
+- `reboot_mode` (str): Reboot mode, can be `'app'`, `'linux'` or `'app_with_motor'`. For detailed mode descriptions, please refer to the [proto definition](https://github.com/hexfellow/proto-public-api/blob/main/public_api_types.proto#L73).
+
+**Notes:**
+- If an invalid reboot mode is provided, a warning is logged and the command is not sent.
+- The command is dispatched asynchronously via the internal event loop.
+
+**Examples:**
+```python
+api.send_reboot_command('app')
 ```
 
 
