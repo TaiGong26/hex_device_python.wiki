@@ -170,3 +170,42 @@ Feat:
 **For Hands**
 Feat:
 - Add Gr100 support.
+
+## 1.4.2 (2026.4.2)
+**For Arm**
+Fix:
+- Fixed position jumps caused by stale state not being cleared when switching to position mode.
+- Fixed incorrect robotic arm name initialization.
+**For Lift**
+Fix:
+- Fixed repeated error logging when the emergency stop field is empty.
+Feat:
+- Added support for the RtIotaVc1 tower type.
+
+## 1.4.3 (2026.4.24)
+**For Api**
+Refactor:
+- Refactored the logging system so each API instance uses its own log handle, preventing a second instance from overwriting the first when multiple API instances are created.
+- Updated state handling so incoming data is applied to state before being enqueued, reducing queue contention.
+- Added a WebSocket connected flag.
+Fix:
+- Fixed IPv6 addresses incorrectly using `socket.AF_INET` when the port is non-zero.
+**For Motors**
+Feat:
+- Added support for the `SPEED_WITH_MAX_CURRENT` motor control mode.
+- Added support for the `PosVelAcc` motor control mode.
+
+## 1.4.4 (2026.4.30)
+**For Api**
+Refactor:
+- Updated initialization so the API instance is returned only after the internal event loop has been created.
+
+## 1.4.5 (2026.5.21)
+**For Api**
+Feat:
+- Added controller reboot control support.
+
+## 1.4.6 (2025.5.21)
+**For Arm**
+Fix:
+- Fixed an error when constructing `ArmApiEndEffectorCommand`.
