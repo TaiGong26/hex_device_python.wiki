@@ -205,7 +205,22 @@ Refactor:
 Feat:
 - Added controller reboot control support.
 
-## 1.4.6 (2025.5.21)
+## 1.4.6 (2026.5.21)
 **For Arm**
 Fix:
 - Fixed an error when constructing `ArmApiEndEffectorCommand`.
+
+## 1.4.7 (2026.6.17)
+**For Lift**
+Feat:
+- Add support for lift RtTheta2.
+
+## 1.4.8 (2026.6.30)
+**For Hands**
+Feat:
+- Add set_joint_limits function, you can change limits by yourself now.
+**For Chassis**
+Fix:
+- The latest hardware will stop even though sending _construct_zero_resistance_message is False. Now remove it when it is _simple_control_mode.
+Feat:
+- Add support for RtMaverX4H1.
