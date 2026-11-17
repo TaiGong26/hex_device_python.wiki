@@ -17,6 +17,7 @@
    - [motor_command](#motor_command)
    - [set_positon_step](#set_positon_step)
    - [set_pos_torque](#set_pos_torque)
+   - [Recommended control mode](#recommended-control-mode)
 5. [Conversion Methods](#conversion-methods)
    - [convert_positions_to_rad_func](#convert_positions_to_rad_func)
    - [convert_rad_to_positions_func](#convert_rad_to_positions_func)
@@ -146,6 +147,17 @@ hand.set_pos_torque(2.0)
 # Set higher torque limit
 hand.set_pos_torque(5.0)
 ```
+
+## Recommended control mode
+
+| Method | Level | Reason |
+|--------|-------|--------|
+| [`motor_command(CommandType.POSITION)`](#motor_command) | Recommended | Speed and torque limits are applied. |
+| [`motor_command(CommandType.MIT)`](#motor_command) | Not recommended | No motion limits. |
+| [`motor_command(CommandType.SPEED_WITH_MAX_CURRENT)`](#motor_command) | Not supported | |
+
+**Note:** the limits come from `set_positon_step()` (default 0.02 rad) and
+`set_pos_torque()` (default 3.0 Nm).
 
 ## get_hand_type
 ```python

@@ -18,6 +18,7 @@
    - [enable](#enable)
    - [disable](#disable)
 6. [Command Methods](#command-methods)
+   - [Recommended control mode](#recommended-control-mode)
    - [set_vehicle_speed](#set_vehicle_speed)
    - [clear_parking_stop](#clear_parking_stop)
    - [motor_command](#motor_command)
@@ -157,6 +158,15 @@ print("Chassis disabled (zero resistance)")
 
 
 ## Command Methods
+
+### Recommended control mode
+
+| Method | Level | Reason |
+|--------|-------|--------|
+| [`set_vehicle_speed()`](#set_vehicle_speed) | Recommended | Acceleration limits are applied. |
+| [`motor_command()`](#motor_command) | Not recommended | Per-motor targets without an acceleration limit. |
+
+The two modes are mutually exclusive.
 
 ### set_vehicle_speed
 ```python

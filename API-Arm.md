@@ -19,14 +19,15 @@
    - [start](#start)
    - [stop](#stop)
    - [command_timeout_check](#command_timeout_check)
+   - [Recommended control modes](#recommended-control-modes)
    - [motor_command](#motor_command)
    - [clear_parking_stop](#clear_parking_stop)
    - [enable_mit](#enable_mit)
 7. [Advanced Control Methods](#advanced-control-methods)
-   <!-- - [end_effector_control](#end_effector_control)
+   - [end_effector_control](#end_effector_control)
    - [enable_free_drag](#enable_free_drag)
    - [enable_zero_current_control](#enable_zero_current_control)
-   - [compensated_mit_control](#compensated_mit_control) -->
+   - [compensated_mit_control](#compensated_mit_control)
 8. [Configuration Methods](#configuration-methods)
    - [get_arm_config](#get_arm_config)
    - [get_joint_limits](#get_joint_limits)
@@ -180,6 +181,24 @@ arm.command_timeout_check(True)
 arm.command_timeout_check(False)
 ```
 
+
+### Recommended control modes
+
+| Method | Level | Reason |
+|--------|-------|--------|
+| [`joint_position_control()`](#joint_position_control) | Recommended | Velocity and acceleration limits are applied. |
+| [`enable_free_drag()`](#enable_free_drag) | Recommended | Gravity compensation is applied. |
+| [`enable_zero_current_control()`](#enable_zero_current_control) | Not recommended | No torque is held: the arm falls under gravity. |
+| [`end_effector_control()`](#end_effector_control) | Not recommended | No motion parameters; you have to do the interpolation yourself. |
+| [`compensated_mit_control()`](#compensated_mit_control) | Not recommended | No motion limits; you have to do the interpolation or planning yourself. |
+| [`motor_command()`](#motor_command) | Not recommended | By default, POSITION mode is torque- and speed-limited, so it can be used normally.|
+| [`mit_motor_command()`](API-Motorbase#mit_motor_command) | Not recommended | Same as `motor_command(CommandType.MIT)`. |
+
+**Note:** MIT is not enabled by default on `RtArmSaberD6x`  and
+`RtArmSaberD7x` ; 
+
+
+
 ### motor_command
 
 ```python
@@ -268,7 +287,7 @@ arm.motor_command(CommandType.TORQUE, [0.5, 0.3, 0.2, 0.1, 0.1, 0.0])
 
 > **Note:** This method is under development
 
-<!--
+
 ### end_effector_control
 
 ```python
@@ -286,7 +305,6 @@ result = arm.end_effector_control(
     gravity_acc=[0.0, 0.0, 9.81]  # Gravity acceleration
 )
 ```
--->
 
 ### joint_position_control
 
